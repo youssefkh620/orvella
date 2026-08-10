@@ -21,7 +21,7 @@ export default function Navbar() {
       {/* Desktop Navbar */}
 
       <nav
-        className={`hidden md:flex fixed w-full items-center justify-between px-8 py-4  border-b border-gray-100 ${scroll ? "bg-white/80  backdrop-blur-2xl" : "bg-white backdrop-blur-none"}`}
+        className={`flex items-center justify-between px-8 py-4  border-b border-gray-100 ${scroll ? "bg-white/40  backdrop-blur-xl z-50" : "bg-white backdrop-blur-none z-50"} fixed top-0 left-0 z-50 w-full`}
       >
         {/* Logo Section */}
         <div className="flex items-center gap-2">
@@ -29,7 +29,7 @@ export default function Navbar() {
         </div>
 
         {/* Navigation Links */}
-        <ul className="text-sm font-medium text-gray-700 flex items-center gap-2">
+        <ul className="hidden  text-sm font-medium text-gray-700 md:flex items-center gap-2">
           <NavLink
             to={"/"}
             className={({ isActive }) =>

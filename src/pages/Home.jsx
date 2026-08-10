@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
-
+import Shoes from "../assets/images/shoes.svg";
+import Fashion from "../assets/images/Fashion.svg";
+import Electronics from "../assets/images/Electronics.svg";
+import Accessories from "../assets/images/Accessories.svg";
 export default function Home() {
   return (
     <>
       <Hero />
+      <Browse />
     </>
   );
 }
@@ -74,6 +78,117 @@ function Hero() {
             </p>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Browse() {
+  return (
+    <section className="bg-[#FAFAF9] px-6 py-12 md:px-16 lg:px-24 relative z-0">
+      {/* Header Container */}
+      <div className="flex items-end justify-between mb-8">
+        <div>
+          <h2 className="text-xs font-bold tracking-widest text-[#FF5500] uppercase mb-1">
+            Browse
+          </h2>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-[#1C1917]">
+            Shop by Category
+          </h1>
+        </div>
+        <Link
+          className="hidden md:inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5500] hover:text-[#e04b00] transition-colors"
+          to={"/shop"}
+        >
+          View all <span>&rarr;</span>
+        </Link>
+      </div>
+
+      {/* Grid Container */}
+      <div className="grid grid-cols-2 gap-4 md:gap-6">
+        {/* Category Card 1: Shoes */}
+        <Link
+          to={"/shop"}
+          className="group relative aspect-square w-full overflow-hidden rounded-3xl shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+        >
+          <img
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            src={Shoes}
+            alt="Shoes"
+          />
+          <span className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></span>
+          <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 text-center text-white">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-bold leading-snug">
+              Shoes
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-300 font-medium mt-0.5">
+              3 items
+            </p>
+          </div>
+        </Link>
+
+        {/* Category Card 2: Fashion */}
+        <Link
+          to={"/shop"}
+          className="group relative aspect-square w-full overflow-hidden rounded-3xl shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+        >
+          <img
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            src={Fashion}
+            alt="Fashion"
+          />
+          <span className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></span>
+          <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 text-center text-white">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-bold leading-snug">
+              Shoes
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-300 font-medium mt-0.5">
+              3 items
+            </p>
+          </div>
+        </Link>
+
+        {/* Category Card 3: Electronics */}
+        <Link
+          to={"/shop"}
+          className="group relative aspect-square w-full overflow-hidden rounded-3xl shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+        >
+          <img
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            src={Electronics}
+            alt="Electronics"
+          />
+          <span className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></span>
+          <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 text-center text-white">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-bold leading-snug">
+              Shoes
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-300 font-medium mt-0.5">
+              3 items
+            </p>
+          </div>
+        </Link>
+
+        {/* Category Card 4: Accessories */}
+        <Link
+          to={"/shop"}
+          className="group relative aspect-square w-full overflow-hidden rounded-3xl shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+        >
+          <img
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            src={Accessories}
+            alt="Accessories"
+          />
+          <span className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></span>
+          <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 text-center text-white">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-bold leading-snug">
+              Shoes
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-300 font-medium mt-0.5">
+              3 items
+            </p>
+          </div>
+        </Link>
       </div>
     </section>
   );
