@@ -7,31 +7,36 @@ import Logo from "../assets/images/Logo.svg";
 
 export default function Navbar() {
   const [scroll, setScroll] = useState(0);
+
   useEffect(() => {
     const handelscroll = () => {
       setScroll(window.scrollY);
     };
+
     window.addEventListener("scroll", handelscroll);
+
     return () => {
       window.removeEventListener("scroll", handelscroll);
     };
   }, []);
+
   return (
     <>
       {/* Desktop Navbar */}
-
       <nav
-        className={`flex items-center justify-between px-8 py-4  border-b border-gray-100 ${scroll ? "bg-white/40  backdrop-blur-xl z-50" : "bg-white backdrop-blur-none z-50"} fixed top-0 left-0 z-50 w-full`}
+        className={`hidden md:flex items-center justify-between px-8 py-4 border-b border-gray-100 ${
+          scroll
+            ? "bg-white/40 backdrop-blur-xl"
+            : "bg-white backdrop-blur-none"
+        } fixed top-0 left-0 z-50 w-full`}
       >
-        {/* Logo Section */}
         <div className="flex items-center gap-2">
           <img src={Logo} alt="Shopiq Logo" className="h-9 w-auto" />
         </div>
 
-        {/* Navigation Links */}
-        <ul className="hidden  text-sm font-medium text-gray-700 md:flex items-center gap-2">
+        <ul className="hidden text-sm font-medium text-gray-700 md:flex items-center gap-2">
           <NavLink
-            to={"/"}
+            to="/"
             className={({ isActive }) =>
               isActive
                 ? "text-[#F54900] bg-[#FFF7ED] rounded-xl py-2 px-5 font-semibold transition-colors duration-200"
@@ -40,8 +45,9 @@ export default function Navbar() {
           >
             Home
           </NavLink>
+
           <NavLink
-            to={"/shop"}
+            to="/shop"
             className={({ isActive }) =>
               isActive
                 ? "text-[#F54900] bg-[#FFF7ED] rounded-xl py-2 px-5 font-semibold transition-colors duration-200"
@@ -50,8 +56,9 @@ export default function Navbar() {
           >
             Shop
           </NavLink>
+
           <NavLink
-            to={"/wishlist"}
+            to="/wishlist"
             className={({ isActive }) =>
               isActive
                 ? "text-[#F54900] bg-[#FFF7ED] rounded-xl py-2 px-5 font-semibold transition-colors duration-200"
@@ -60,8 +67,9 @@ export default function Navbar() {
           >
             Wishlist
           </NavLink>
+
           <NavLink
-            to={"/account"}
+            to="/account"
             className={({ isActive }) =>
               isActive
                 ? "text-[#F54900] bg-[#FFF7ED] rounded-xl py-2 px-5 font-semibold transition-colors duration-200"
@@ -72,14 +80,15 @@ export default function Navbar() {
           </NavLink>
         </ul>
 
-        {/* Action Icons & Cart Button */}
-        <div className="flex items-center gap-5">
+        <div className="hidden md:flex items-center gap-5">
           <button className="text-gray-600 hover:text-black text-xl transition-colors">
             <IoIosHeartEmpty />
           </button>
+
           <button className="text-gray-600 hover:text-black text-xl transition-colors">
             <HiOutlineUser />
           </button>
+
           <button className="flex items-center gap-2 bg-[#FF5500] text-white px-5 py-2.5 rounded-full font-medium text-sm hover:bg-[#e04b00] transition-colors shadow-sm">
             <IoBagHandleOutline className="text-lg" />
             <span>Cart</span>
@@ -88,12 +97,25 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Header Bar */}
-      <div className="flex md:hidden items-center justify-between px-4 py-3 bg-white border-b border-gray-100">
-        <img src={Logo} alt="Shopiq Logo" className="h-8 w-auto" />
-        <div className="flex items-center gap-4">
+      <div className="flex fixed w-full left-0 top-0 md:hidden items-center justify-between px-4 py-3 z-50">
+        {/* خلفية الهيدر منفصلة عشان تأثير الـ blur ميبوظش القائمة الجانبية وقت السكرول */}
+        <div
+          className={`absolute inset-0 z-[-1] border-b border-gray-100 ${
+            scroll ? "bg-white/40 backdrop-blur-xl" : "bg-white"
+          }`}
+        ></div>
+
+        <img
+          src={Logo}
+          alt="Shopiq Logo"
+          className="h-8 w-auto relative z-10"
+        />
+
+        <div className="flex items-center gap-4 relative z-10">
           <button className="text-gray-700 text-xl">
             <IoBagHandleOutline />
           </button>
+
           <MobilMenu />
         </div>
       </div>
@@ -103,15 +125,17 @@ export default function Navbar() {
 
 function MobilMenu() {
   const [isActive, setIsActive] = useState(false);
+
   const toggleIsActive = () => {
     setIsActive((prev) => !prev);
   };
+
   const closeMenu = () => {
     setIsActive(false);
   };
 
   return (
-    <menu className="md:hidden">
+    <menu className="md:hidden m-0 p-0">
       {/* Mobile Toggle Button */}
       <button
         className="text-2xl text-gray-700 flex items-center justify-center p-1"
@@ -123,14 +147,14 @@ function MobilMenu() {
       {/* Backdrop */}
       {isActive && (
         <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+          className="fixed inset-0 z-55 bg-black/30 backdrop-blur-sm"
           onClick={closeMenu}
         />
       )}
 
-      {/* Slide-out Menu Drawer */}
+      {/* Slide-out Menu Drawer - تم تعديل w-70 إلى w-72 */}
       <div
-        className={`fixed top-0 left-0 bottom-0 z-50 w-70 bg-white flex flex-col justify-between p-5 transition-transform duration-300 ease-in-out shadow-2xl ${
+        className={`fixed top-0 left-0 bottom-0 z-60 w-72 bg-white flex flex-col justify-between p-5 transition-transform duration-300 ease-in-out shadow-2xl ${
           isActive ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -138,6 +162,7 @@ function MobilMenu() {
           {/* Drawer Header */}
           <div className="flex items-center justify-between pb-6 mb-4 border-b border-gray-100">
             <img src={Logo} alt="Shopiq Logo" className="h-8 w-auto" />
+
             <button
               onClick={closeMenu}
               className="text-gray-400 hover:text-gray-600 text-lg p-1"
@@ -149,7 +174,7 @@ function MobilMenu() {
           {/* Drawer Nav Links */}
           <ul className="text-sm font-medium text-gray-700 flex flex-col gap-1">
             <NavLink
-              to={"/"}
+              to="/"
               onClick={closeMenu}
               className={({ isActive }) =>
                 isActive
@@ -159,8 +184,9 @@ function MobilMenu() {
             >
               Home
             </NavLink>
+
             <NavLink
-              to={"/shop"}
+              to="/shop"
               onClick={closeMenu}
               className={({ isActive }) =>
                 isActive
@@ -170,8 +196,9 @@ function MobilMenu() {
             >
               Shop
             </NavLink>
+
             <NavLink
-              to={"/wishlist"}
+              to="/wishlist"
               onClick={closeMenu}
               className={({ isActive }) =>
                 isActive
@@ -181,8 +208,9 @@ function MobilMenu() {
             >
               Wishlist
             </NavLink>
+
             <NavLink
-              to={"/account"}
+              to="/account"
               onClick={closeMenu}
               className={({ isActive }) =>
                 isActive
