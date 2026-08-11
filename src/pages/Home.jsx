@@ -3,11 +3,15 @@ import Shoes from "../assets/images/shoes.svg";
 import Fashion from "../assets/images/Fashion.svg";
 import Electronics from "../assets/images/Electronics.svg";
 import Accessories from "../assets/images/Accessories.svg";
+import ProductCard from "../components/ProductCard";
+import { useContext } from "react";
+import { ProductsContext } from "../context/productsContext";
 export default function Home() {
   return (
     <>
       <Hero />
       <Browse />
+      <ProductSection />
     </>
   );
 }
@@ -189,6 +193,41 @@ function Browse() {
             </p>
           </div>
         </Link>
+      </div>
+    </section>
+  );
+}
+
+function ProductSection() {
+  const { products } = useContext(ProductsContext);
+
+  return (
+    <section className="bg-[#FFFDF5] px-6 py-12 md:px-16 lg:px-24">
+      {/* Section Header */}
+      <div className="flex items-end justify-between mb-8">
+        <div>
+          <h2 className="text-xs font-bold tracking-widest text-[#FF5500] uppercase mb-1">
+            Handpicked
+          </h2>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-[#1C1917]">
+            Featured Products
+          </h1>
+        </div>
+        <Link
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5500] hover:text-[#e04b00] transition-colors"
+          to={"/shop"}
+        >
+          View all <span>&rarr;</span>
+        </Link>
+      </div>
+
+      {/* Responsive Products Grid */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        {products.slice(0, 8).map((product) => (
+          <Link to={`/productdetails/${product.id}`} key={product.id}>
+            <ProductCard product={product}></ProductCard>
+          </Link>
+        ))}
       </div>
     </section>
   );
