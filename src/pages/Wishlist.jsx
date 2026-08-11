@@ -12,7 +12,7 @@ export default function Wishlist() {
       {/* Page Header Container */}
       <div className="mb-8">
         {/* Breadcrumb Navigation */}
-        <div className="flex items-center gap-2 text-xs font-medium text-gray-400 mb-4">
+        <div className="flex items-center ga  p-2 text-xs font-medium text-gray-400 mb-4">
           <Link to={"/"} className="hover:text-gray-600 transition-colors">
             Home
           </Link>

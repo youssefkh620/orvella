@@ -1,10 +1,10 @@
 import { IoBagHandleOutline } from "react-icons/io5";
-import { IoIosStar, IoIosHeartEmpty } from "react-icons/io";
+import { IoIosStar, IoIosHeartEmpty, IoIosHeart } from "react-icons/io";
 import { Link } from "react-router-dom";
 import { ProductsContext } from "../context/productsContext";
 import { useContext } from "react";
 export default function ProductCard({ product }) {
-  const { addToWishList } = useContext(ProductsContext);
+  const { addToWishList, wishList } = useContext(ProductsContext);
   return (
     <div className="group bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
       {/* Product Image & Badges */}
@@ -31,9 +31,13 @@ export default function ProductCard({ product }) {
             e.stopPropagation();
             addToWishList(product);
           }}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-gray-600 hover:text-[#FF5500] hover:bg-white transition-colors shadow-sm z-10"
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#FF5500] hover:cursor-pointer hover:text-[#d94800] hover:bg-white transition-colors shadow-sm z-10"
         >
-          <IoIosHeartEmpty className="text-base" />
+          {wishList.some((item) => item.id === product.id) ? (
+            <IoIosHeart className="text-base" />
+          ) : (
+            <IoIosHeartEmpty className="text-base" />
+          )}
         </button>
       </div>
 

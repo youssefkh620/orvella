@@ -12,12 +12,12 @@ export function ProductsProvider({ children }) {
     console.log(wishList);
   }, [wishList]);
   const addToWishList = (product) => {
-    setWishList((prev) => {
-      const exists = prev.some((item) => item.id === product.id);
+    setWishList((p) => {
+      const exists = p.some((item) => item.id === product.id);
       if (exists) {
-        return prev.filter((item) => item.id !== product.id);
+        return p.filter((item) => item.id !== product.id);
       } else {
-        return [...prev, product];
+        return [...p, product];
       }
     });
   };
