@@ -71,7 +71,7 @@ export default function Shop() {
               <button
                 type="button"
                 onClick={() => setIsDropdownOpen((prev) => !prev)}
-                className="flex items-center justify-between gap-3 bg-white border border-gray-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-gray-700 hover:border-gray-300 focus:outline-none focus:border-[#FF5500] transition-all shadow-xs min-w-[160px]"
+                className="flex items-center justify-between gap-3 bg-white border border-gray-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-gray-700 hover:border-gray-300 focus:outline-none focus:border-[#FF5500] transition-all shadow-xs min-w-40"
               >
                 <span>{selectedCategoryLabel}</span>
                 <IoChevronDown
