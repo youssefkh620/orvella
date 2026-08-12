@@ -1,7 +1,7 @@
 import { IoBagHandleOutline, IoMenu } from "react-icons/io5";
 import { IoMdClose, IoIosHeartEmpty } from "react-icons/io";
 import { HiOutlineUser } from "react-icons/hi2";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Logo from "../assets/images/Logo.svg";
 
@@ -89,10 +89,13 @@ export default function Navbar() {
             <HiOutlineUser />
           </button>
 
-          <button className="flex items-center gap-2 bg-[#FF5500] text-white px-5 py-2.5 rounded-full font-medium text-sm hover:bg-[#e04b00] transition-colors shadow-sm">
+          <Link
+            to={"/cart"}
+            className="flex items-center gap-2 bg-[#FF5500] text-white px-5 py-2.5 rounded-full font-medium text-sm hover:bg-[#e04b00] transition-colors shadow-sm"
+          >
             <IoBagHandleOutline className="text-lg" />
             <span>Cart</span>
-          </button>
+          </Link>
         </div>
       </nav>
 

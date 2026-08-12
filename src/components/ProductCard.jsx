@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ProductsContext } from "../context/productsContext";
 import { useContext } from "react";
 export default function ProductCard({ product }) {
-  const { addToWishList, wishList } = useContext(ProductsContext);
+  const { addToWishList, wishList, addToCart } = useContext(ProductsContext);
   return (
     <div className="group bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
       {/* Product Image & Badges */}
@@ -87,6 +87,7 @@ export default function ProductCard({ product }) {
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
+              addToCart(product);
             }}
             className="flex items-center gap-1 bg-[#FF5500] hover:bg-[#e04b00] text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors duration-200 shadow-sm"
           >
