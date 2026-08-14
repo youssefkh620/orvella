@@ -24,12 +24,19 @@ export function ProductsProvider({ children }) {
   };
 
   const addToCart = (product) => {
+    console.log("Add clicked", product.id);
     setCart((p) => {
       const here = p.some((item) => item.id === product.id);
       if (here) {
-        return p.filter((item) => item.id !== product.id);
+        return p.map((item) => {
+          if (item.id === product.id) {
+            return { ...item, quantity: item.quantity + 1 };
+          } else {
+            return item;
+          }
+        });
       } else {
-        return [...p, product];
+        return [...p, { ...product, quantity: 1 }];
       }
     });
   };
